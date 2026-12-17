@@ -2,21 +2,15 @@
 
 # Stash Wallet
 
-Stash Wallet is a self-custody crypto wallet built using Solana Web3.js, designed to provide a seamless and user-friendly experience for managing your Solana assets. This is a prototype developed for the Colosseum Hackathon, aimed at breaking down the barriers to mass adoption in the crypto space by integrating advanced features that prioritize user convenience, security, and innovation.
+Stash is a Colosseum Hackathon prototype for creating and importing Solana wallets, looking up wallet names and transferring SOL on **Devnet**. The Next.js app uses Solana Web3.js for balances and transfers and MongoDB for the name directory.
 
-## Features
+> Use a disposable browser profile and a fresh Devnet-only wallet. The wallet page reads private key material from a browser cookie. Never enter a recovery phrase or key associated with real assets.
 
-The current prototype of Stash Wallet includes the following functionalities:
+## Explore the prototype
 
-- **Create Wallet:** Easily create a new Solana wallet with just a few clicks.
-- **Import Wallet:** Import an existing wallet using a seed phrase or private key.
-- **Password Lock for Wallet:** Secure your wallet with a password lock to prevent unauthorized access.
-- **Send and Receive Solana:** Send and receive Solana (SOL) directly from the wallet interface.
-- **Unique Name Generation:** Generate a unique name that is linked to your wallet address. This name can be used to send and receive Solana, providing an easier way to manage transactions.
-- **Two-Factor Authentication (2FA):** An added layer of security where the user must enter the wallet password right before sending Solana.
-- **NFT Interface Design:** The prototype includes an interface design for viewing and managing NFTs (Non-Fungible Tokens).
-- **Vault:** Securely store sensitive information and private assets within a protected environment.
-- **Swapping Tokens:** Prototype includes an interface design for token swapping within the wallet.
+- Create a test wallet or import a disposable one, then follow the password verification flow.
+- Copy the receiving address, look up a custom name and check the Devnet balance.
+- Send test SOL with a password confirmation. The NFT, vault and swap screens illustrate proposed features.
 
 ## Prototype Hosting
 
@@ -26,39 +20,21 @@ The Stash Wallet prototype is currently hosted on Vercel. You can try it out usi
 
 ## Getting Started
 
-If you wish to clone and run this project locally, please follow these steps:
+With Node.js, npm and MongoDB available, create `.env.local` in the project root.
 
-### Prerequisites
+```dotenv
+MONGODB_URI=mongodb://127.0.0.1:27017/stash
+NEXT_PUBLIC_SERVER_URL=http://localhost:3000
+```
 
-- **Node.js** and **npm** should be installed on your machine.
-- **Git** to clone the repository.
+```sh
+npm ci
+npm run dev
+```
 
-### Installation
+Open [localhost:3000](http://localhost:3000). If the port changes, update the server URL and restart Next.js. Follow [Test a wallet on Devnet](docs/devnet.md) to check the directory and a test transfer.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/stash-wallet.git
-   ```
-
-2. **Navigate to the project directory:**
-   ```bash
-   cd stash-wallet
-   ```
-
-3. **Install the dependencies:**
-   ```bash
-   npm i
-   ```
-
-4. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser and go to:**
-   ```
-   http://localhost:3000
-   ```
+Use `npm run lint` and `npm run build` to check changes.
 
 ## Tech Stack
 
